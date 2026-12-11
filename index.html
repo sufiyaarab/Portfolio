@@ -133,6 +133,18 @@
                             </p>
                             <p class="note">Code internal to OPG.</p>
                         </div>
+
+                        <div class="case">
+                            <h4>Inspection Component Tracking Web App</h4>
+                            <ul class="tags">
+                                <li>React</li><li>SQL</li>
+                            </ul>
+                            <p>
+                                Built a React and SQL web app for tracking inspection components, replacing a legacy Windows XP-era
+                                system that had no backups.
+                            </p>
+                            <p class="note">Code internal to OPG.</p>
+                        </div>
                     </div>
                 </article>
 
@@ -140,7 +152,7 @@
                     <div class="role-head">
                         <div>
                             <h3>Dough Dough Digital Inc.</h3>
-                            <p class="role-title">Software Developer</p>
+                            <p class="role-title">Software Developer (contract)</p>
                         </div>
                         <p class="role-dates">February 2025 to April 2025</p>
                     </div>
@@ -149,10 +161,10 @@
                         <div class="case">
                             <h4>Pathfinding for In-Game Navigation</h4>
                             <ul class="tags">
-                                <li>Godot</li><li>Algorithms</li>
+                                <li>Godot</li><li>GDScript</li><li>Algorithms</li>
                             </ul>
                             <p>
-                                Researched and implemented pathfinding algorithms in the Godot game engine for in-game navigation,
+                                Researched and implemented pathfinding algorithms in the Godot game engine for in-game navigation at a Toronto game studio,
                                 prototyping multiple approaches and comparing their performance to find the most efficient option for
                                 the studio. Documented the approach and findings for the development team and delivered within a fixed
                                 timeline.
@@ -168,6 +180,126 @@
         <section class="section" id="projects">
             <div class="container">
                 <h2 class="section-title">Projects</h2>
+
+                <article class="project">
+                    <h3>Outage Router: Governed-Memory AI Agent</h3>
+                    <p class="project-meta">MongoDB Hackathon 2026, Track 2: Governed Memory. Team of 3.</p>
+                    <ul class="tags">
+                        <li>Python</li><li>MongoDB Atlas</li><li>Vector Search</li><li>$graphLookup</li><li>TTL indexes</li><li>MiniLM embeddings</li><li>Anthropic API</li>
+                    </ul>
+                    <div class="project-body">
+                        <p>
+                            An AI agent that checks power-plant outage schedules against the plant's approved lessons learned, and
+                            tells the planner which tasks are likely to repeat a past delay, why, and what to change. A planner uploads
+                            an outage schedule (CSV, Excel, or PDF), and the agent scores every task against lessons learned stored in
+                            MongoDB Atlas, using Vector Search for retrieval and $graphLookup to follow chains of linked lessons.
+                        </p>
+                        <p>
+                            The memory is governed: lessons are versioned, approved before use, role-gated, redacted inside the database
+                            query so sensitive text never reaches the LLM, able to expire or be forgotten (TTL purge), and audited end to
+                            end. A Memory On/Off toggle proves the memory changes behaviour instead of just filling the prompt; with it
+                            off, risk scores drop to zero. Chat answers are Claude-backed with a rule-based fallback, so the demo never breaks.
+                        </p>
+                        <p>
+                            I was in charge of the data. I designed and seeded the lesson store (30 approved lessons across versions, a
+                            14-edge lesson graph, drafts, a tombstone, and a pre-populated audit log), built the Atlas indexes including
+                            the 384-dimension vector index and the TTL expiry index, created the CSV, Excel, and PDF sample schedules, and
+                            validated retrieval ranking with real MiniLM embeddings. The repo has a 54-test pytest suite run by GitHub
+                            Actions on every pull request behind branch protection.
+                        </p>
+                        <p class="note">All plant data is fictional.</p>
+                        <p class="project-links">
+                            <a class="link" href="https://github.com/sufiyaarab/cv-mongodb-agent" target="_blank" rel="noopener">View on GitHub</a>
+                        </p>
+                    </div>
+                </article>
+
+                <article class="project">
+                    <h3>Distributed Air Traffic Control Simulator</h3>
+                    <p class="project-meta">Distributed Systems final project. Team of 5.</p>
+                    <ul class="tags">
+                        <li>Go</li><li>hashicorp/raft</li><li>Docker Compose</li><li>gRPC with mutual TLS</li><li>JWT auth</li><li>React</li><li>Prometheus/Grafana</li><li>Python</li>
+                    </ul>
+                    <div class="project-body">
+                        <p>
+                            A 21-node Raft-replicated air traffic control simulator, where aircraft hand off between replicated sector
+                            clusters without ever being lost or owned twice, even while nodes are crashed, paused, and partitioned on
+                            purpose. A simulated 200×200 NM airspace is split into 4 sectors plus a tower, each its own 3-node Raft
+                            cluster, with a Raft-replicated registry recording which sector owns each aircraft. Aircraft move between
+                            sectors through a 3-phase handoff (begin, accept, commit), so there is always exactly one controller per
+                            aircraft, and a standby cluster takes over half of any sector that gets too busy.
+                        </p>
+                        <p>
+                            I designed the core distributed architecture and led integration: the gateway/sector/Raft scaffold, the
+                            registry handoff foundations, the baseline mutual exclusion, and the Docker infrastructure that runs all
+                            21 nodes, the gateway, the simulator, three ground receivers, and the React radar with one command.
+                        </p>
+                        <p>
+                            In the final experiments, the system recovered from 18 of 18 leader crashes (mean failover 2.65 s), ran 134
+                            handoffs through a live sector split-and-merge with none aborted, and held all six live-checked safety
+                            invariants through a 10-fault chaos run.
+                        </p>
+                        <p class="project-links">
+                            <a class="link" href="https://github.com/sufiyarab/AirTrafficController" target="_blank" rel="noopener">View on GitHub</a>
+                        </p>
+                    </div>
+                </article>
+
+                <article class="project">
+                    <h3>FoliageChecker: Tomato Leaf Disease Classifier</h3>
+                    <p class="project-meta">Deep Learning final project. Team of 3.</p>
+                    <ul class="tags">
+                        <li>Python</li><li>PyTorch</li><li>MobileNetV3</li><li>Grad-CAM</li><li>Temperature-scaling calibration</li><li>Energy-based OOD detection</li>
+                    </ul>
+                    <div class="project-body">
+                        <p>
+                            A PyTorch study of why a plant-disease model that's 99% accurate in the lab collapses to 10% on real field
+                            photos, and what fixes it. Three MobileNetV3 models share one network and seed and differ only in training
+                            data: the lab-only baseline hits 99.0% on lab photos but 10.5% in the field (chance level); naive fine-tuning
+                            on field photos recovers the field but catastrophically forgets the lab (66.1%); joint training keeps both
+                            (99.8% lab, 89.5% field).
+                        </p>
+                        <p>
+                            I built the dataset pipeline (deduplication, label alignment between PlantVillage and FieldPlant, leak-free
+                            stratified splits with a SHA-256 manifest), trained the baseline model, implemented Grad-CAM from the paper,
+                            wrote the error analysis and the multi-photo demo with energy-score out-of-distribution rejection, and ran
+                            the OOD and error analyses across all three models. The demo averages predictions across several photos of
+                            one plant and says "this doesn't look like a tomato leaf" instead of guessing.
+                        </p>
+                        <p class="project-links">
+                            <a class="link" href="https://github.com/sufiyaarab/FoliageChecker" target="_blank" rel="noopener">View on GitHub</a>
+                        </p>
+                    </div>
+                </article>
+
+                <article class="project">
+                    <h3>Craves &amp; Crumble: Voice-Guided Booking with Gordon</h3>
+                    <p class="project-meta">UX Design final project. Team of 3.</p>
+                    <ul class="tags">
+                        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>three.js</li><li>Web Speech API</li><li>Kokoro-82M TTS</li><li>AES-GCM sessionStorage</li>
+                    </ul>
+                    <div class="project-body">
+                        <p>
+                            A restaurant-reservation site for a fictional brunch restaurant, where you can book a table by form, or by
+                            talking to Gordon, an animated waffle-chef who fills the real form live as you speak, in English or French.
+                            Gordon parses sentences like "4 people this Sunday at 11," handles corrections ("actually make it 3"),
+                            enforces the same rules as the form, reads the booking back, and only books after a yes.
+                        </p>
+                        <p>
+                            Voice input uses the Web Speech API with live captions; voice output runs Kokoro-82M entirely in the browser
+                            via a Web Worker, with a built-in voice fallback. The whole site is plain HTML/CSS/JS with no framework and no
+                            server, and includes guide-me overlays, read-aloud, and voice commands on every page. Four moderated usability
+                            sessions scored a mean SUS of 81.3, and both booking paths averaged under a minute.
+                        </p>
+                        <p class="note">All restaurant data is fictional.</p>
+                        <p class="project-links">
+                            <a class="link" href="https://sufiyaarab.github.io/aCleanerReservation/" target="_blank" rel="noopener">Try the site</a>
+                            <a class="link" href="https://github.com/sufiyaarab/aCleanerReservation" target="_blank" rel="noopener">View on GitHub</a>
+                        </p>
+                    </div>
+                </article>
+
+                <h3 class="subsection-title">Earlier projects</h3>
 
                 <div class="project-grid">
                     <article class="project featured">
@@ -228,7 +360,7 @@
                 </div>
 
                 <p class="earlier-work">
-                    Earlier work:
+                    Also:
                     <a href="https://github.com/sufiyaarab/JeopardyGrp3" target="_blank" rel="noopener">Jeopardy game in C</a>,
                     a terminal game built in a team of four.
                 </p>
@@ -243,19 +375,19 @@
                     <div class="skill-group">
                         <h3>Languages</h3>
                         <ul class="chips">
-                            <li>Python</li><li>JavaScript</li><li>Java</li><li>C#</li><li>SQL</li><li>C/C++</li><li>PowerShell</li>
+                            <li>Python</li><li>JavaScript</li><li>Java</li><li>C#</li><li>SQL</li><li>C/C++</li><li>Go</li><li>PowerShell</li>
                         </ul>
                     </div>
                     <div class="skill-group">
                         <h3>Frameworks and Libraries</h3>
                         <ul class="chips">
-                            <li>React</li><li>Node.js</li><li>ASP.NET</li><li>NumPy</li><li>pandas</li><li>scikit-learn</li><li>Matplotlib</li><li>Plotly</li>
+                            <li>React</li><li>Node.js</li><li>ASP.NET</li><li>PyTorch</li><li>three.js</li><li>NumPy</li><li>pandas</li><li>scikit-learn</li><li>Matplotlib</li><li>Plotly</li>
                         </ul>
                     </div>
                     <div class="skill-group wide">
                         <h3>Developer Tools</h3>
                         <ul class="chips">
-                            <li>Git</li><li>AI coding agents (Claude) and LLM developer tools</li><li>VS Code</li><li>IntelliJ</li>
+                            <li>Git</li><li>GitHub Actions</li><li>Docker</li><li>MongoDB Atlas</li><li>AI coding agents (Claude) and LLM developer tools</li><li>VS Code</li><li>IntelliJ</li>
                             <li>SQL Server</li><li>Linux</li><li>Excel</li><li>Visio</li>
                         </ul>
                     </div>
@@ -339,4 +471,4 @@
         </div>
     </footer>
 </body>
-</html>
+</html>

@@ -397,6 +397,28 @@ section {
     content: " \2192";
 }
 
+.project-meta {
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+}
+
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.5rem;
+    margin-top: 0.75rem;
+}
+
+.project > .project-body .note {
+    margin-bottom: 0.25rem;
+}
+
+.subsection-title {
+    color: var(--primary-color);
+    font-size: 1.25rem;
+    margin: 3.5rem 0 1.5rem;
+}
+
 .project.featured {
     display: grid;
     grid-template-columns: 1fr 1fr;
